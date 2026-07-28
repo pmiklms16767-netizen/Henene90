@@ -1,0 +1,23 @@
+game.Players.PlayerAdded:Connect(function(player)
+	player.CharacterAdded:Connect(function(character)
+		local head = character:WaitForChild("Head")
+		
+		-- สร้างป้าย
+		local billboard = Instance.new("BillboardGui")
+		billboard.Name = "VIPTag"
+		billboard.Size = UDim2.new(0, 100, 0, 50)
+		billboard.StudsOffset = Vector3.new(0, 2.5, 0)
+		billboard.AlwaysOnTop = true
+		billboard.Parent = head
+
+		-- สร้างตัวหนังสือ VIP สีทอง
+		local label = Instance.new("TextLabel")
+		label.Size = UDim2.new(1, 0, 1, 0)
+		label.BackgroundTransparency = 1
+		label.Text = "VIP"
+		label.TextColor3 = Color3.fromRGB(255, 215, 0) -- สีทอง
+		label.TextScaled = true
+		label.Font = Enum.Font.SourceSansBold
+		label.Parent = billboard
+	end)
+end)
